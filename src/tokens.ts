@@ -8,6 +8,19 @@ export const palette = {
   hampster: "#FC71A8",
   orly: "#B2B6BB",
 } as const;
+// Mantine's gray, warmed: paper darkened step by step towards ink.
+export const neutral = [
+  "#F9F1E5",
+  "#F2EADE",
+  "#E7DFD4",
+  "#D8D1C6",
+  "#C0BAB1",
+  "#928E87",
+  "#746F69",
+  "#524F4B",
+  "#353330",
+  "#201F1D",
+] as const;
 export const values = {
   "color-background": "var(--cc-paper)",
   "color-text": "var(--cc-ink)",

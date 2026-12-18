@@ -1,6 +1,10 @@
+/* Doubled classes outrank Mantine's own rules regardless of stylesheet order. */
 .input:focus {
   outline: var(--house-rule);
   outline-offset: 2px;
+}
+.field.field[data-error] {
+  --input-placeholder-color: var(--mantine-color-black);
 }
 .button:hover {
   text-decoration: underline;
@@ -8,4 +12,49 @@
 .button:disabled:not([data-loading]) {
   color: var(--mantine-color-black);
   background: var(--house-disabled);
+}
+.badge.badge {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.track.track {
+  border: var(--house-rule);
+  background: var(--mantine-color-white);
+  color: var(--mantine-color-black);
+}
+.thumb.thumb {
+  background: var(--mantine-color-black);
+  border: 0;
+}
+input:checked + .track.track {
+  background: var(--mantine-color-black);
+  color: var(--mantine-color-white);
+}
+input:checked + .track .thumb {
+  background: var(--mantine-color-white);
+}
+input:disabled + .track.track {
+  opacity: 0.55;
+}
+.chip.chip {
+  border: var(--house-rule);
+  background: var(--mantine-color-white);
+  color: var(--mantine-color-black);
+}
+.chip.chip:is([data-checked], :hover),
+.floating
+  [role="option"]:is([data-checked], [data-combobox-selected], :hover):not(
+    [data-combobox-disabled]
+  ),
+.option.option:is([data-hovered], :hover):not([data-disabled]),
+.hover.hover:hover:not([data-active], [data-disabled], :disabled, [data-variant="filled"]) {
+  background: var(--house-accent);
+  color: var(--mantine-color-black);
+}
+.tabs.tabs {
+  --tab-border-color: var(--mantine-color-black);
+  --tabs-list-border-width: 2px;
+}
+.tabs.tabs > [data-active] {
+  background: var(--house-accent);
 }

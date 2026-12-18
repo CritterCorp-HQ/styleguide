@@ -1,15 +1,23 @@
 import {
+  ActionIcon,
   Alert,
   Badge,
+  Box,
   Button,
   Card,
   Checkbox,
+  Chip,
+  Code,
+  Divider,
   Group,
+  HoverCard,
+  Kbd,
   MantineProvider,
   Menu,
   Modal,
   Notification,
   Pagination,
+  Popover,
   Radio,
   SegmentedControl,
   Select,
@@ -17,6 +25,8 @@ import {
   Switch,
   Table,
   Tabs,
+  TagsInput,
+  Text,
   Textarea,
   TextInput,
   Title,
@@ -26,12 +36,14 @@ import {
   IconAlertCircle,
   IconAlertTriangle,
   IconCheck,
+  IconCopy,
   IconInfoCircle,
+  IconPencil,
   IconSearch,
   IconTrash,
 } from "@tabler/icons-react";
 import { useState } from "react";
-import { themeFor } from "./theme";
+import { cssVariablesResolver, themeFor } from "./theme";
 import { apps } from "./tokens";
 
 const records = {
@@ -82,7 +94,11 @@ export default function Gallery() {
     row.join(" ").toLowerCase().includes(query.toLowerCase()),
   );
   return (
-    <MantineProvider forceColorScheme="light" theme={themeFor(slug)}>
+    <MantineProvider
+      forceColorScheme="light"
+      theme={themeFor(slug)}
+      cssVariablesResolver={cssVariablesResolver}
+    >
       <Stack gap="xl">
         <Group>
           {apps.map((a) => (
@@ -165,13 +181,40 @@ export default function Gallery() {
           <Button disabled>Unavailable</Button>
         </Group>
         <Title order={2}>Forms</Title>
-        <TextInput label="Name" defaultValue="Office kitchen" />
+        <TextInput
+          label="Name"
+          description="Shown on the shared list."
+          placeholder="Office kitchen"
+        />
         <Textarea label="Notes" defaultValue="Bring the ledger." />
-        <Select label="Folder" data={["Personal", "Shared"]} defaultValue="Personal" />
+        <Box mih={190}>
+          <Select
+            label="Folder"
+            data={["Personal", "Shared", "Archive"]}
+            defaultValue="Personal"
+            defaultDropdownOpened
+            comboboxProps={{ withinPortal: false }}
+          />
+        </Box>
+        <TagsInput
+          label="Tags"
+          placeholder="Add a tag"
+          data={["Office", "Research", "Travel"]}
+          defaultValue={["Office", "Research"]}
+        />
         <Group>
           <Checkbox defaultChecked label="Pin to top" />
           <Switch defaultChecked label="Notifications" />
+          <Switch label="Weekly digest" />
+          <Switch disabled label="Sync (offline)" />
         </Group>
+        <Chip.Group multiple defaultValue={["unread"]}>
+          <Group gap="xs">
+            <Chip value="unread">Unread</Chip>
+            <Chip value="pinned">Pinned</Chip>
+            <Chip value="shared">Shared</Chip>
+          </Group>
+        </Chip.Group>
         <Radio.Group label="Access" defaultValue="private">
           <Group>
             <Radio value="private" label="Private" />
@@ -188,6 +231,35 @@ export default function Gallery() {
           <Tabs.Panel value="active">Three active items</Tabs.Panel>
           <Tabs.Panel value="archive">The archive is empty.</Tabs.Panel>
         </Tabs>
+        <Group>
+          <ActionIcon variant="subtle" aria-label="Edit">
+            <IconPencil size={18} />
+          </ActionIcon>
+          <ActionIcon variant="subtle" aria-label="Copy link">
+            <IconCopy size={18} />
+          </ActionIcon>
+          <Popover>
+            <Popover.Target>
+              <Button variant="outline">Popover</Button>
+            </Popover.Target>
+            <Popover.Dropdown>Floating surfaces lift off the page.</Popover.Dropdown>
+          </Popover>
+          <HoverCard>
+            <HoverCard.Target>
+              <Text component="span" td="underline">
+                Hover card
+              </Text>
+            </HoverCard.Target>
+            <HoverCard.Dropdown>Same panel and shadow as the menu.</HoverCard.Dropdown>
+          </HoverCard>
+        </Group>
+        <Divider />
+        <Text>
+          Press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> to search, or run <Code>pnpm dev</Code>.
+        </Text>
+        <Text c="dimmed" size="sm">
+          Secondary text: updated two minutes ago.
+        </Text>
         <Title order={2}>Status colours</Title>
         <p>
           Pass success, warning, danger or info to the color prop. Switch apps to compare the same
@@ -199,14 +271,36 @@ export default function Gallery() {
         <Notification color="success" withCloseButton={false} icon={<IconCheck />} title="Saved">
           Your changes are up to date.
         </Notification>
-        <Group>
-          <Badge color="warning" size="lg" leftSection={<IconAlertTriangle size={16} />}>
-            Review required
+        <Group gap="xs">
+          <Badge>{app.product}</Badge>
+          <Badge color="success" leftSection={<IconCheck size={12} />}>
+            Synced
           </Badge>
+          <Badge color="warning" leftSection={<IconAlertTriangle size={12} />}>
+            Duplicate
+          </Badge>
+          <Badge color="danger" leftSection={<IconAlertCircle size={12} />}>
+            Import failed
+          </Badge>
+          <Badge color="info" leftSection={<IconInfoCircle size={12} />}>
+            New
+          </Badge>
+        </Group>
+        <Group>
           <Button color="danger" leftSection={<IconTrash size={18} />}>
             Delete item
           </Button>
         </Group>
+        <TextInput
+          label="Website"
+          placeholder="https://example.org"
+          error={
+            <Group gap="xs" component="span">
+              <IconAlertCircle size={16} />
+              Enter an address.
+            </Group>
+          }
+        />
         <TextInput
           label="Email address"
           defaultValue="office@"
@@ -235,7 +329,16 @@ export default function Gallery() {
           </Tooltip>
         </Group>
         <Modal opened={opened} onClose={() => open(false)} title={app.name}>
-          This view contains {rows.length} items.
+          <Stack>
+            This view contains {rows.length} items.
+            <TextInput label="Rename" placeholder={app.name} data-autofocus />
+            <Group justify="flex-end">
+              <Button variant="default" onClick={() => open(false)}>
+                Cancel
+              </Button>
+              <Button onClick={() => open(false)}>Save</Button>
+            </Group>
+          </Stack>
         </Modal>
         <Pagination total={5} value={page} onChange={setPage} />
         Page {page} of 5
