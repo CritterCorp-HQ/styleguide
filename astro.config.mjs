@@ -8,4 +8,5 @@ export default defineConfig({
   site,
   base,
   trailingSlash: "always",
- integrations:[react()] });
+  integrations: [react()],
+});

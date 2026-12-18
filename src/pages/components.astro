@@ -1,0 +1,26 @@
+---
+import { Image } from "astro:assets";
+import { examples } from "../examples";
+import Guide from "../Guide.astro";
+import Pill from "../Pill.astro";
+import { apps } from "../tokens";
+
+const base = import.meta.env.BASE_URL;
+---
+<Guide id="components" lead="Use the header above for identity and navigation. Keep the footer below quiet, with attribution and the next destination.">
+<h2>App picker</h2><p>Offer all five destinations in a fixed order. Hover or focus a tile to lift it and dim its neighbours. Reduced motion keeps tiles still.</p>
+<details open><summary>Apps</summary><div class="tiles">{apps.map(c=><a class="box" style={{background:c.accent}} href={base+"cast/#"+c.slug}><Image width={240} src={examples[c.slug][0]} alt=""/><h3>{c.name}</h3><small>{c.product}</small></a>)}</div></details>
+<section><h2>Hero field and pill</h2><p>Anchor one bold action under the pitch. Let the app colour fill the entire field.</p><div class="box split" style="background:var(--cc-leeroy)"><div><h2>Less meeting. More doing.</h2><p>Task management that does exactly what it should.</p><Pill href={base+"cast/#leeroy"}>Meet Leeroy</Pill></div><Image src={examples.leeroy[0]} alt={examples.leeroy[1]}/></div></section>
+<section><h2>Feature row</h2><p>Pair a single capability with one scene. Keep the heading first when the row stacks.</p><div class="split"><div><h3>Envelope budgeting</h3><p>Set money aside for groceries, rent and the next record.</p></div><Image width={490} src={examples.budget[0]} alt={examples.budget[1]}/></div></section>
+<section class="split"><div><h2>Speech bubble</h2><p>Give Management one interruption before legal copy. Keep the text selectable.</p></div><div style="display:flex;align-items:start"><Image width={140} src={examples.manager[0]} alt={examples.manager[1]}/><strong class="bubble">This is serious business.</strong></div></section>
+<section class="split"><div><h2>Illustration slot</h2><p>Reserve space with an aspect ratio. Leave the slot empty while art is pending. Keep the message and action in the copy column.</p></div><div style="aspect-ratio:4/3;border:var(--cc-rule)" aria-hidden="true"></div></section></Guide>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin-top:1rem}
+.tiles a{text-align:center;text-decoration:none;padding:.5rem}
+.tiles img{aspect-ratio:1;object-fit:contain}
+.tiles:has(a:is(:hover,:focus-visible)) a:not(:hover,:focus-visible){filter:saturate(35%) brightness(85%)}
+@media(prefers-reduced-motion:no-preference){.tiles a{transition:all var(--cc-duration)}.tiles a:is(:hover,:focus-visible){transform:scale(1.05);box-shadow:var(--cc-shadow);z-index:1}}
+@media(width < 760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bubble{position:relative;border:var(--cc-bubble-border);border-radius:50%;padding:1.5rem;text-align:center;max-width:var(--cc-bubble-width);font:italic 900 1.125rem var(--cc-font-family-heading)}
+.bubble:after{content:"";position:absolute;left:8%;bottom:4%;border-left:var(--cc-bubble-border);border-bottom:var(--cc-bubble-border);background:var(--cc-paper);width:1rem;height:1rem;transform:skew(-35deg) rotate(-20deg)}
+</style>

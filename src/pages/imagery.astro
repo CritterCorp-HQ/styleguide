@@ -1,0 +1,12 @@
+---
+import { Image } from "astro:assets";
+import kitchen from "../assets/examples/home-kitchen.png";
+import provenance from "../assets/examples/leeroy-hero.md?raw";
+import { examples } from "../examples";
+import Guide from "../Guide.astro";
+---
+<Guide id="imagery" lead="Draw like a 1950s or ’60s cartoon. Taper thick black outlines at the turns, bend legs sharply and use broad flat fills without gradients.">
+<div class="split"><div><h2>One joke per scene</h2><p>Start with an ordinary office task. Give the lead one unmistakable reaction. A colleague can finish the joke with a glance.</p><p>Leave paper and ink to the layout. Put the accent on the page behind the transparent artwork. Keep fur, feathers and costumes consistent.</p></div><Image src={kitchen} alt="The team ignores Management’s lecture in the kitchen."/></div>
+<section><h2>From scene to icon</h2><p>Block out a clear silhouette. For tiles, crop to the face and one telling gesture. At 32 px remove scenery and test recognition without a label.</p><div class="grid">{Object.values(examples).map(([src,alt])=><figure><Image width={390} src={src} alt={alt}/><figcaption>{alt}</figcaption></figure>)}</div></section>
+<section><h2>Brief the image model</h2><p>Pass the relevant concept sheets as references. Specify the crop, character landmarks, action and relative scale. End with the frame limits and exclusions. Keep all letters, numbers and text in HTML.</p><h3>Leeroy hero · original prompt</h3><p>{provenance.split("## Exact prompt")[1]?.split("## Post-processing")[0]}</p>
+<h3>Prepare the file</h3><p>Inspect transparent PNG edges on ink and paper. Remove stray pixels, trim to even padding and compress with pngquant. Save a matching .md beside every image with the tool, references, exact prompt and post-processing steps.</p></section></Guide>

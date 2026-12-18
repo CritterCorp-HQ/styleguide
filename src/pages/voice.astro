@@ -1,0 +1,49 @@
+---
+import { profiles } from "../cast";
+import Guide from "../Guide.astro";
+import { cast } from "../tokens";
+
+const pairs = [
+  [
+    "Headline",
+    "Weniger reden. Mehr erledigen.",
+    "Less meeting. More doing.",
+    "Revolutioniere deine Produktivität!",
+    "Revolutionise your productivity!",
+  ],
+  [
+    "Product",
+    "Umschlag-Budget mit automatischem Bankimport.",
+    "Envelope budgeting with automatic bank import.",
+    "Konfiguriere den Import auf der Einstellungsseite.",
+    "Configure imports on the settings page.",
+  ],
+  [
+    "Product",
+    "Bücher, Filme und Platten per Kamera erfassen.",
+    "Catalogue books, films and records with your camera.",
+    "Die ultimative Sammelplattform.",
+    "The ultimate collection platform.",
+  ],
+  [
+    "Imprint bubble",
+    "Das ist eine ernste Angelegenheit.",
+    "This is serious business.",
+    "Bitte lies die rechtlichen Informationen.",
+    "Please read the legal information.",
+  ],
+  [
+    "Privacy bubble",
+    "Ich wollte Tracking. Ich wurde überstimmt.",
+    "I wanted tracking. I was overruled.",
+    "Wir nehmen Datenschutz sehr ernst.",
+    "We take privacy very seriously.",
+  ],
+];
+---
+<Guide id="voice" lead="Write German first with “du”, then English with “you”. Keep product sentences short and literal. Give the jokes to the cast.">
+<div class="grid"><div class="box"><h3>Home</h3>Name the job in a sentence. Say “Open Source” and leave the licence to the repository.</div><div class="box"><h3>Product</h3>Name real features and what people can do. Leave backup mechanics, settings pages and implementation details out of marketing.</div><div class="box"><h3>Documentation</h3>Give exact steps, controls and technical limits. Never name or disparage competitors.</div></div>
+<section><h2>Names and pronouns</h2><p>Write CritterCorp as one word with two capital Cs. Keep both words in Budget Budget capitalised, CATS in capitals and the p in Hampster. Use Management for the squirrel. Skip name origin stories.</p>
+{cast.map(c=><p><strong>{c.name}</strong> · {profiles[c.slug][0]}</p>)}
+<p>Keep species grammar, including <span lang="de">die Katze CATS</span> and <span lang="de">das Huhn Leeroy</span>. Rephrase or use <span lang="de">Käpt'n CATS</span> instead of declining xier.</p><p>Avoid pronouns for Pascal. Where authorship matters, say “Pascal develops the apps with coding agents.”</p></section>
+{pairs.map(([label,de,en,badDe,badEn])=><section><h2>{label}</h2><div class="grid"><div class="box"><strong>Do · from the website</strong><p lang="de">{de}</p>{en}</div><div class="box"><strong>Don’t</strong><p lang="de">{badDe}</p>{badEn}</div></div></section>)}</Guide>

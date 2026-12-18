@@ -1,0 +1,29 @@
+---
+interface Props {
+  href: string;
+  suffix?: "↗" | "↓";
+}
+
+const { href, suffix } = Astro.props;
+---
+
+<a href={href}><slot />{suffix && <span aria-hidden="true">{suffix}</span>}</a>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cc-space-sm);
+    padding: var(--cc-space-sm) var(--cc-art-gap);
+    border-radius: var(--cc-radius-pill);
+    background: var(--cc-ink);
+    color: var(--cc-paper);
+    font-family: var(--cc-font-family-heading);
+    font-weight: var(--cc-weight-heading);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

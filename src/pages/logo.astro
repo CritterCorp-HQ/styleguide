@@ -1,0 +1,11 @@
+---
+import Guide from "../Guide.astro";
+import favicon from "../logos/favicon.svg?url";
+import ink from "../logos/ink.svg?url";
+import paper from "../logos/paper.svg?url";
+---
+<Guide id="logo" lead="Set CritterCorp in Inter Tight 900 Italic with −0.04em tracking. Use the supplied paths to keep the spacing intact.">
+<div class="grid">{[ink,paper].map((src,i)=><div class="box" style={i?"background:var(--cc-ink);color:var(--cc-paper)":""}><img width="520" style="padding:10%" src={src} alt="CritterCorp"/><a style="color:inherit" href={src} download>Download {i?"paper":"ink"} SVG ↓</a></div>)}</div>
+<section><h2>Room to read</h2><p>Align the mark with the left gutter in the header. Leave at least one capital C height clear on every side. Use ink on paper or light fields and paper on ink.</p>
+<div class="row"><img src={ink} width="120" alt="CritterCorp at minimum width"/>120 px on screen · 32 mm in print<a href={favicon} download><img src={favicon} width="24" alt="Italic C"/> Favicon SVG ↓</a></div></section>
+<section><h2>Keep the letterforms intact</h2><p>Skip outlines, effects and accent recolouring. Never stretch the mark, substitute another face or add the squirrel yourself. Management appears in separate artwork.</p><p>App logos will get their own section when ready.</p></section></Guide>

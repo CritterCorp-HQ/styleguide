@@ -1,0 +1,22 @@
+---
+import Guide from "../Guide.astro";
+import { values as v } from "../tokens";
+
+const specimens = [
+  ["Hero", "Less meeting. More doing.", v["hero-size"], v["line-height-hero"]],
+  ["Section", "Meet the team", v["font-size-section"], v["line-height-heading"]],
+  ["Card title", "Budget Budget", v["tile-name"], v["line-height-hero"]],
+  [
+    "Body",
+    "Envelope budgeting with automatic bank import.",
+    v["font-size-md"],
+    v["line-height-body"],
+  ],
+  ["Small", "Morning edition · 07:00", v["font-size-sm"], v["line-height-body"]],
+  ["Pill label", "Open Leeroy", v["font-size-md"], v["line-height-body"]],
+] as const;
+---
+<Guide id="typography" lead="Inter 400 carries the copy. Use 500 for emphasis and Inter Tight 900 for headlines and actions. Reserve italic display type for the mark and speech.">
+{specimens.map(([label,text,size,lineHeight],i)=><section style="container-type:inline-size"><small>{label} · {size} / {lineHeight} · {i<3?v["tracking-heading"]:"normal"}</small><div style={{fontSize:size,lineHeight,fontFamily:i<3||i===5?v["font-family-heading"]:v["font-family-body"],fontWeight:i<3||i===5?900:400,letterSpacing:i<3?v["tracking-heading"]:"normal",marginTop:"1rem"}}>{text}</div></section>)}
+<section><h2>Make room for German</h2><p>Keep automatic hyphenation off in headings. Add a soft hyphen only at a natural compound boundary, as in <span lang="de">Aufgaben&shy;verwaltung</span>. Enable automatic hyphenation only for narrow body copy with the right language attribute. Avoid squeezing type or tightening tracking to fit.</p>
+<p style="font-variant-numeric:tabular-nums">Use tabular numbers in columns, align amounts to the right and follow the locale. German 1.234,56 € · English €1,234.56.</p></section></Guide>
