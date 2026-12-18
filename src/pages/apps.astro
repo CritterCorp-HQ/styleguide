@@ -14,9 +14,32 @@ import Guide from "../Guide.astro";
   <section>
     <h2>In an app</h2>
     <p>
-      Pass themeFor(slug) to MantineProvider. Bundle Inter and Inter Tight locally and use Tabler
-      icons with visible labels or accessible names. Keep the house style where it helps. Usability
-      wins when a control needs more room or stronger feedback.
+      Pass themeFor(slug) and cssVariablesResolver to MantineProvider and force the light colour
+      scheme. Bundle Inter and Inter Tight locally and use Tabler icons with visible labels or
+      accessible names. Keep the house style where it helps. Usability wins when a control needs
+      more room or stronger feedback.
+    </p>
+    <p>
+      The suite is light only. Paper and ink have no dark counterparts, so apps don’t offer a dark
+      mode. If the suite gets one, it is defined here first.
+    </p>
+  </section>
+  <section>
+    <h2>Forms</h2>
+    <p>
+      Keep the primary action of a form enabled. Validate on submit and show the error at the field.
+      A disabled main button looks switched off and gives no reason.
+    </p>
+  </section>
+  <section>
+    <h2>Status</h2>
+    <p>
+      Use the colour props success, warning, danger and info, never Mantine’s named colours. Give
+      every status badge and alert an ink icon and written text. Keep error text in ink: danger red
+      on paper misses contrast.
+    </p>
+    <p>
+      Print QR codes in black on pure white, not on paper. Scanners need the full contrast.
     </p>
   </section>
 </Guide>
