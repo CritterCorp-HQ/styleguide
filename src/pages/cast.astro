@@ -1,9 +1,10 @@
 ---
 import { Image } from "astro:assets";
+import { cast } from "@crittercorp/brand";
 import { profiles } from "../cast";
 import { examples } from "../examples";
 import Guide from "../Guide.astro";
-import { cast, pigments } from "../tokens";
+import { pigments } from "../pigments";
 
 const sheets = import.meta.glob<{ default: ImageMetadata }>("../assets/cast/*.png", {
   eager: true,

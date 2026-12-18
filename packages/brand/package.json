@@ -1,0 +1,52 @@
+{
+  "name": "@crittercorp/brand",
+  "version": "1.0.0",
+  "description": "CritterCorp design tokens, Mantine theme and logos",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://styleguide.crittercorp.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CritterCorp-HQ/styleguide.git",
+    "directory": "packages/brand"
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./logos/*.svg": "./logos/*.svg"
+  },
+  "files": [
+    "dist",
+    "logos"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/inter-tight": "5.3.1"
+  },
+  "peerDependencies": {
+    "@mantine/core": "^9.0.0",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@mantine/core": "9.8.1",
+    "@mantine/hooks": "9.8.1",
+    "@types/react": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

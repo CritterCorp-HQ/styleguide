@@ -1,3 +1,4 @@
+import { apps, cssVariablesResolver, themeFor } from "@crittercorp/brand";
 import {
   ActionIcon,
   Alert,
@@ -43,8 +44,6 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import { useState } from "react";
-import { cssVariablesResolver, themeFor } from "./theme";
-import { apps } from "./tokens";
 
 const records = {
   leeroy: [

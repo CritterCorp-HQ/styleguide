@@ -1,60 +1,61 @@
-/* Doubled classes outrank Mantine's own rules regardless of stylesheet order. */
-.input:focus {
+/* Focus and interaction states for themeFor(). Doubled classes outrank Mantine's own rules
+   regardless of stylesheet order. The --house-* variables come from cssVariablesResolver. */
+.cc-input.cc-input:focus {
   outline: var(--house-rule);
   outline-offset: 2px;
 }
-.field.field[data-error] {
+.cc-field.cc-field[data-error] {
   --input-placeholder-color: var(--mantine-color-black);
 }
-.button:hover {
+.cc-button.cc-button:hover {
   text-decoration: underline;
 }
-.button:disabled:not([data-loading]) {
+.cc-button.cc-button:disabled:not([data-loading]) {
   color: var(--mantine-color-black);
   background: var(--house-disabled);
 }
-.badge.badge {
+.cc-badge.cc-badge {
   text-transform: none;
   letter-spacing: normal;
 }
-.track.track {
+.cc-track.cc-track {
   border: var(--house-rule);
   background: var(--mantine-color-white);
   color: var(--mantine-color-black);
 }
-.thumb.thumb {
+.cc-thumb.cc-thumb {
   background: var(--mantine-color-black);
   border: 0;
 }
-input:checked + .track.track {
+input:checked + .cc-track.cc-track {
   background: var(--mantine-color-black);
   color: var(--mantine-color-white);
 }
-input:checked + .track .thumb {
+input:checked + .cc-track .cc-thumb {
   background: var(--mantine-color-white);
 }
-input:disabled + .track.track {
+input:disabled + .cc-track.cc-track {
   opacity: 0.55;
 }
-.chip.chip {
+.cc-chip.cc-chip {
   border: var(--house-rule);
   background: var(--mantine-color-white);
   color: var(--mantine-color-black);
 }
-.chip.chip:is([data-checked], :hover),
-.floating
+.cc-chip.cc-chip:is([data-checked], :hover),
+.cc-floating
   [role="option"]:is([data-checked], [data-combobox-selected], :hover):not(
     [data-combobox-disabled]
   ),
-.option.option:is([data-hovered], :hover):not([data-disabled]),
-.hover.hover:hover:not([data-active], [data-disabled], :disabled, [data-variant="filled"]) {
+.cc-option.cc-option:is([data-hovered], :hover):not([data-disabled]),
+.cc-hover.cc-hover:hover:not([data-active], [data-disabled], :disabled, [data-variant="filled"]) {
   background: var(--house-accent);
   color: var(--mantine-color-black);
 }
-.tabs.tabs {
+.cc-tabs.cc-tabs {
   --tab-border-color: var(--mantine-color-black);
   --tabs-list-border-width: 2px;
 }
-.tabs.tabs > [data-active] {
+.cc-tabs.cc-tabs > [data-active] {
   background: var(--house-accent);
 }
