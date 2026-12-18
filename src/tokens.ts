@@ -48,10 +48,10 @@ export const values = {
 } as const;
 export const layout = { breakpoint: 760, columns: 12, copy: 5, art: 7, mobile: "1.25rem" };
 export const roles = {
-  success: palette.budget,
-  warning: palette.leeroy,
-  danger: palette.hampster,
-  info: palette.cats,
+  success: "#009342",
+  warning: "#C89200",
+  danger: "#F22B31",
+  info: "#3984FF",
 };
 function member<T extends keyof typeof palette>(
   slug: T,

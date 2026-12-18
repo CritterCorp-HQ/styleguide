@@ -1,6 +1,13 @@
-import { createTheme, type MantineColorsTuple } from "@mantine/core";
+import {
+  Alert,
+  Badge,
+  createTheme,
+  Input,
+  type MantineColorsTuple,
+  Notification,
+} from "@mantine/core";
 import classes from "./theme.module.css";
-import { type apps, palette, rgb, values as v } from "./tokens";
+import { type apps, palette, rgb, roles, values as v } from "./tokens";
 
 const { ink, paper } = palette;
 function shades(hex: string): MantineColorsTuple {
@@ -15,10 +22,12 @@ function shades(hex: string): MantineColorsTuple {
 const border = v.rule.replace("var(--cc-ink)", ink);
 const panel = { border, background: paper, color: ink, borderRadius: v["radius-card"] };
 const surface = { styles: { root: panel } };
-const control = {
-  classNames: { input: classes.input },
-  styles: { input: { "--house-rule": border, border, backgroundColor: paper, color: ink } },
-};
+function statusFill(color?: string) {
+  return color && Object.hasOwn(roles, color) ? roles[color as keyof typeof roles] : undefined;
+}
+const statusScales = Object.fromEntries(
+  Object.entries(roles).map(([name, value]) => [name, shades(value)]),
+);
 export function themeFor(slug: (typeof apps)[number]["slug"]) {
   const accent = palette[slug];
   return createTheme({
@@ -29,10 +38,13 @@ export function themeFor(slug: (typeof apps)[number]["slug"]) {
     primaryColor: "ink",
     primaryShade: 6,
     respectReducedMotion: true,
-    colors: { ink: shades(ink), highlight: shades(accent) },
+    colors: { ...statusScales, ink: shades(ink), highlight: shades(accent) },
     other: { accent },
     defaultRadius: v["radius-card"],
-    variantColorResolver: ({ variant }) => {
+    variantColorResolver: ({ variant, color }) => {
+      const fill = statusFill(color);
+      if (fill) return { background: fill, hover: fill, color: ink, border };
+
       const primary = variant === "filled";
       const flat = variant === "light" || variant === "gradient";
       return {
@@ -71,19 +83,46 @@ export function themeFor(slug: (typeof apps)[number]["slug"]) {
           },
         },
       },
-      Input: control,
+      Input: Input.extend({
+        classNames: { input: classes.input },
+        styles: (_, { error }) => ({
+          input: {
+            "--house-rule": border,
+            border,
+            backgroundColor: error ? roles.danger : paper,
+            color: ink,
+          },
+        }),
+      }),
+      InputWrapper: { styles: { error: { color: ink, fontWeight: 500 } } },
       Checkbox: { styles: { input: { border } } },
       Radio: { styles: { radio: { border } } },
       Switch: { styles: { track: { border } } },
-      Badge: { styles: { root: { background: accent, color: ink, border } } },
-      Alert: {
-        styles: {
-          root: { ...panel, background: accent },
+      Badge: Badge.extend({
+        styles: (_, { color }) => ({
+          root: { background: statusFill(color) ?? accent, color: ink, border },
+        }),
+      }),
+      Alert: Alert.extend({
+        defaultProps: { color: "info" },
+        styles: (_, { color }) => ({
+          root: { ...panel, background: statusFill(color) ?? roles.info },
           title: { color: ink },
           message: { color: ink },
-        },
-      },
-      Notification: { styles: { root: panel, description: { color: ink } } },
+          icon: { color: ink },
+          closeButton: { color: ink },
+        }),
+      }),
+      Notification: Notification.extend({
+        defaultProps: { color: "info" },
+        styles: (_, { color }) => ({
+          root: { ...panel, background: statusFill(color) ?? roles.info },
+          title: { color: ink },
+          description: { color: ink },
+          icon: { background: "transparent", color: ink },
+          closeButton: { color: ink },
+        }),
+      }),
       SegmentedControl: {
         styles: { root: panel, indicator: { background: accent, border }, label: { color: ink } },
       },

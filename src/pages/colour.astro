@@ -3,6 +3,32 @@ import Guide from "../Guide.astro";
 import { cast, contrast, palette, rgb, roles } from "../tokens";
 
 const { ink, paper } = palette;
+const statuses = [
+  {
+    name: "Success",
+    accent: roles.success,
+    meaning: "The action completed.",
+    icon: "M5 12l5 5L20 7",
+  },
+  {
+    name: "Warning",
+    accent: roles.warning,
+    meaning: "Check a possible problem before continuing.",
+    icon: "M12 3L2 21H22Z M12 9v5 M12 17v.2",
+  },
+  {
+    name: "Danger",
+    accent: roles.danger,
+    meaning: "An action failed or could cause data loss.",
+    icon: "M5 5L19 19M19 5L5 19",
+  },
+  {
+    name: "Info",
+    accent: roles.info,
+    meaning: "A useful update requires no action.",
+    icon: "M12 2a10 10 0 1 0 .01 0 M12 7v.2 M12 11v6",
+  },
+];
 ---
 
 <Guide
@@ -25,10 +51,48 @@ const { ink, paper } = palette;
     ))}
   </div>
   <section>
+    <h2>Status colours</h2>
+    <p>
+      Every app uses the same four colours for feedback. Always pair a written status with an ink
+      icon. Use an ink outline and ink text on a flat fill, or keep the icon and text on paper.
+      Colour alone never carries meaning.
+    </p>
+    <div class="grid">
+      {statuses.map(({ name, accent, meaning, icon }) => (
+        <div class="box" style={{ background: accent }}>
+          <h3>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d={icon} />
+            </svg>{" "}
+            {name}
+          </h3>
+          <p>{meaning}</p>
+          <small>
+            {accent} · RGB {rgb(accent).join(", ")}
+          </small>
+        </div>
+      ))}
+    </div>
+    <p>
+      Apps may need colours for meanings such as income and expenses or task priorities, so an
+      extended palette is planned.
+    </p>
+  </section>
+  <section>
     <h2>Contrast</h2>
     <p>
-      Use ink on accents. Never use accent text on paper. Normal text needs at least 4.5:1 for AA.
-      Paper on ink measures {contrast(paper, ink)}:1.
+      Use ink on accents and status fields. Keep both sets of colours out of text on paper. Normal
+      text needs at least 4.5:1 for AA. Paper on ink measures {contrast(paper, ink)}:1.
     </p>
     <table>
       <thead>
@@ -36,23 +100,17 @@ const { ink, paper } = palette;
           <th>Field</th>
           <th>Ink on field</th>
           <th>Field on paper</th>
-          <th>UI role</th>
         </tr>
       </thead>
       <tbody>
-        {cast.map((c) => (
+        {[...cast, ...statuses].map((c) => (
           <tr>
             <th>{c.name}</th>
             <td>{contrast(ink, c.accent)}:1</td>
             <td>{contrast(c.accent, paper)}:1</td>
-            <td>{Object.entries(roles).find(([, v]) => v === c.accent)?.[0] ?? "—"}</td>
           </tr>
         ))}
       </tbody>
     </table>
-    <p>
-      Keep status colours local to feedback. Pair each with a written status and an ink icon so
-      colour alone never carries meaning.
-    </p>
   </section>
 </Guide>

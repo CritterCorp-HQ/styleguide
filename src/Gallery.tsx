@@ -22,7 +22,14 @@ import {
   Title,
   Tooltip,
 } from "@mantine/core";
-import { IconCheck, IconInfoCircle, IconSearch } from "@tabler/icons-react";
+import {
+  IconAlertCircle,
+  IconAlertTriangle,
+  IconCheck,
+  IconInfoCircle,
+  IconSearch,
+  IconTrash,
+} from "@tabler/icons-react";
 import { useState } from "react";
 import { themeFor } from "./theme";
 import { apps } from "./tokens";
@@ -181,12 +188,35 @@ export default function Gallery() {
           <Tabs.Panel value="active">Three active items</Tabs.Panel>
           <Tabs.Panel value="archive">The archive is empty.</Tabs.Panel>
         </Tabs>
-        <Alert icon={<IconInfoCircle />} title="Offline">
-          Reconnect to sync changes.
+        <Title order={2}>Status colours</Title>
+        <p>
+          Pass success, warning, danger or info to the color prop. Switch apps to compare the same
+          feedback across the suite.
+        </p>
+        <Alert color="info" icon={<IconInfoCircle />} title="Offline">
+          Changes will sync when you reconnect.
         </Alert>
-        <Notification withCloseButton={false} icon={<IconCheck />} title="Saved">
+        <Notification color="success" withCloseButton={false} icon={<IconCheck />} title="Saved">
           Your changes are up to date.
         </Notification>
+        <Group>
+          <Badge color="warning" size="lg" leftSection={<IconAlertTriangle size={16} />}>
+            Review required
+          </Badge>
+          <Button color="danger" leftSection={<IconTrash size={18} />}>
+            Delete item
+          </Button>
+        </Group>
+        <TextInput
+          label="Email address"
+          defaultValue="office@"
+          error={
+            <Group gap="xs" component="span">
+              <IconAlertCircle size={16} />
+              Invalid address. Add a domain after @.
+            </Group>
+          }
+        />
         <Group>
           <Button onClick={() => open(true)}>Open dialog</Button>
           <Menu>
