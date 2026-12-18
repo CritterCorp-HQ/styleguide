@@ -1,0 +1,22 @@
+---
+import "@mantine/core/styles.css";
+import Gallery from "../Gallery";
+import Guide from "../Guide.astro";
+---
+
+<Guide
+  id="apps"
+  lead="Choose an app to change the highlight and try its list. Filter by title or by the value in the second column."
+>
+  <div style="max-width:var(--cc-reading-width)">
+    <Gallery client:load />
+  </div>
+  <section>
+    <h2>In an app</h2>
+    <p>
+      Pass themeFor(slug) to MantineProvider. Bundle Inter and Inter Tight locally and use Tabler
+      icons with visible labels or accessible names. Keep the house style where it helps. Usability
+      wins when a control needs more room or stronger feedback.
+    </p>
+  </section>
+</Guide>

@@ -1,0 +1,53 @@
+---
+import Guide from "../Guide.astro";
+import { layout, values } from "../tokens";
+---
+
+<Guide
+  id="layout"
+  lead="Centre the page at 1,320 px maximum with 32 px gutters. Give copy five columns and art seven."
+>
+  <div style="display:flex;gap:4px">
+    {Array.from({ length: layout.columns }, (_, i) => (
+      <div style="flex:1;background:var(--cc-leeroy);text-align:center;padding-block:2rem">
+        {i + 1}
+      </div>
+    ))}
+  </div>
+  <div class="split" style="margin-top:1rem">
+    <div class="box">5 · Headline, copy, action</div>
+    <div class="box" style="background:var(--cc-leeroy)">
+      7 · Artwork
+    </div>
+  </div>
+  <p>
+    Below {layout.breakpoint} px use 20 px gutters. Stack headline, copy, action and art in that
+    order. Lead each feature with its heading. Wrap tiles into two columns and keep every name
+    visible.
+  </p>
+  <section>
+    <h2>Spacing</h2>
+    {Object.entries(values)
+      .filter(([k]) => k.startsWith("space") || k === "art-gap")
+      .map(([k, v]) => (
+        <p class="row">
+          <span>
+            {k} · {v}
+          </span>
+          <span style={{ width: v, height: "1rem", background: "var(--cc-ink)" }} />
+        </p>
+      ))}
+    <p>Keep at least 24 px between art and type, including outstretched claws.</p>
+  </section>
+  <section class="grid">
+    <div class="box">
+      <h3>Rules</h3>2 px solid ink. Speech bubbles use 3 px.
+    </div>
+    <div class="box" style="box-shadow:var(--cc-shadow)">
+      <h3>Cards</h3>14 px corners. Lift active tiles with a hard 4 px offset on both axes.
+    </div>
+    <div class="box" style="border-radius:var(--cc-radius-pill);text-align:center">
+      Pills · 100rem radius
+    </div>
+  </section>
+</Guide>

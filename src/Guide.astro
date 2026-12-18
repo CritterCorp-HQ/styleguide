@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import icon from "./logos/favicon.svg?url";
+import logo from "./logos/ink.svg";
+import { css } from "./tokens";
+import "./global.css";
+
+const pages = {
+  "": "Overview",
+  logo: "Logo",
+  colour: "Colour",
+  typography: "Typography",
+  layout: "Layout",
+  components: "Components (web)",
+  apps: "App UI (Mantine)",
+  cast: "Cast",
+  imagery: "Imagery",
+  voice: "Voice and tone",
+  use: "Name and logo use",
+};
+const { id, lead } = Astro.props as { id: keyof typeof pages; lead?: string };
+const base = import.meta.env.BASE_URL;
+const entries = Object.entries(pages);
+const next =
+  entries[(Object.keys(pages).indexOf(id) + 1) % entries.length] ?? (["", "Overview"] as const);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{pages[id]} · CritterCorp Styleguide</title>
+    <link rel="icon" href={icon} />
+    <style is:inline set:html={css}></style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href={base}>
+          <Image width={198} src={logo} alt="CritterCorp" />
+        </a>
+        <strong>Styleguide</strong>
+      </div>
+      <nav class="wrap links">
+        {entries.map(([key, label]) => (
+          <a aria-current={key === id ? "page" : undefined} href={base + (key ? key + "/" : "")}>
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main class="wrap">
+      {id ? (
+        <>
+          <h1>{pages[id]}</h1>
+          <p class="lead">{lead}</p>
+        </>
+      ) : null}
+      <slot />
+      {!id && (
+        <section>
+          <h2>Inside the guide</h2>
+          <div class="grid">
+            {entries.slice(1).map(([key, label], i) => (
+              <a class="box link" href={base + key + "/"}>
+                <small>{String(i + 1).padStart(2, "0")}</small>
+                <h3>{label} ↗</h3>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+    <footer>
+      <div class="wrap bar">
+        <a href={base}>© CritterCorp</a>
+        <a href={base + (next[0] ? next[0] + "/" : "")}>Next · {next[1]} →</a>
+      </div>
+    </footer>
+  </body>
+</html>
