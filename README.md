@@ -23,6 +23,8 @@ corepack pnpm build
 - src/assets/cast and src/assets/examples pair PNGs with Markdown provenance. src/pages contains the specimens and usage notes. src/Gallery.tsx contains interactive demonstrations.
 - GitHub Actions checks and builds changes. On main it publishes dist to GitHub Pages. SITE_ORIGIN and SITE_BASE come from configure-pages and default to https://styleguide.crittercorp.app and /.
 
-## Reuse
+## License
 
-The styleguide licence is undecided. The CritterCorp name, app names, logos and mascots are not licensed for reuse.
+The site code is licensed under [AGPL-3.0-or-later](LICENSE). This includes `src/tokens.ts`, `src/theme.ts`, the Astro and React components, stylesheets and page implementation in `src/pages/`. The same license will apply to the code in the planned brand package.
+
+All rights reserved for the guide’s content, including page texts, character descriptions, the word mark and logos in `src/logos/`, and the mascots, character sheets and illustrations in `src/assets/`. The license does not cover the CritterCorp name, the app names or their logos.
