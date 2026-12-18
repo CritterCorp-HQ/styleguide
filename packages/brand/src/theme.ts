@@ -7,9 +7,9 @@ import {
   type MantineColorsTuple,
   Notification,
 } from "@mantine/core";
-import classes from "./theme.module.css";
-import { type apps, neutral, palette, rgb, roles, values as v } from "./tokens";
+import { type apps, neutral, palette, rgb, roles, values as v } from "./tokens.js";
 
+// The cc-* classes are styled in styles.css, so consumers need no CSS module support.
 const { ink, paper } = palette;
 function shades(hex: string): MantineColorsTuple {
   return Array.from({ length: 10 }, (_, i) =>
@@ -31,10 +31,10 @@ const panel = { border, background: paper, color: ink, borderRadius: v["radius-c
 const surface = { styles: { root: panel } };
 // Popover, Menu, HoverCard and the Combobox behind Select, Autocomplete and TagsInput.
 const floating = {
-  classNames: { dropdown: classes.floating },
+  classNames: { dropdown: "cc-floating" },
   styles: { dropdown: { ...panel, boxShadow: shadow } },
 };
-const hover = { classNames: { root: classes.hover } };
+const hover = { classNames: { root: "cc-hover" } };
 const gap = 24;
 function statusFill(color?: string) {
   return color && Object.hasOwn(roles, color) ? roles[color as keyof typeof roles] : undefined;
@@ -81,14 +81,14 @@ export function themeFor(slug: (typeof apps)[number]["slug"]) {
     },
     components: {
       Button: {
-        classNames: { root: classes.button },
+        classNames: { root: "cc-button" },
         defaultProps: { radius: v["radius-pill"] },
         styles: { root: { fontFamily: v["font-family-heading"], fontWeight: 900 } },
       },
       Paper: surface,
       Card: { styles: { root: { ...panel, boxShadow: shadow } } },
       Input: Input.extend({
-        classNames: { input: classes.input, wrapper: classes.field },
+        classNames: { input: "cc-input", wrapper: "cc-field" },
         styles: (_, { error }) => ({
           input: { border, backgroundColor: error ? roles.danger : paper, color: ink },
         }),
@@ -96,8 +96,8 @@ export function themeFor(slug: (typeof apps)[number]["slug"]) {
       InputWrapper: { styles: { error: { color: ink, fontWeight: 500 } } },
       Checkbox: { styles: { input: { border } } },
       Radio: { styles: { radio: { border } } },
-      Switch: { classNames: { track: classes.track, thumb: classes.thumb } },
-      Chip: { classNames: { label: classes.chip } },
+      Switch: { classNames: { track: "cc-track", thumb: "cc-thumb" } },
+      Chip: { classNames: { label: "cc-chip" } },
       Pill: {
         styles: {
           root: { ...panel, borderRadius: v["radius-pill"], fontWeight: v["weight-medium"] },
@@ -105,7 +105,7 @@ export function themeFor(slug: (typeof apps)[number]["slug"]) {
       },
       Badge: Badge.extend({
         defaultProps: { size: "sm" },
-        classNames: { root: classes.badge },
+        classNames: { root: "cc-badge" },
         styles: (_, { color }) => ({
           root: { background: statusFill(color) ?? accent, color: ink, border },
         }),
@@ -144,11 +144,11 @@ export function themeFor(slug: (typeof apps)[number]["slug"]) {
       Popover: floating,
       HoverCard: floating,
       Combobox: floating,
-      Menu: { ...floating, classNames: { ...floating.classNames, item: classes.option } },
+      Menu: { ...floating, classNames: { ...floating.classNames, item: "cc-option" } },
       Pagination: { styles: { control: { border } } },
       Tabs: {
         defaultProps: { color: ink },
-        classNames: { list: classes.tabs, tab: classes.hover },
+        classNames: { list: "cc-tabs", tab: "cc-hover" },
       },
       ActionIcon: hover,
       CloseButton: hover,
@@ -160,7 +160,6 @@ export function themeFor(slug: (typeof apps)[number]["slug"]) {
     },
   });
 }
-export const theme = themeFor("leeroy");
 // Pass with themeFor() to MantineProvider. Light only: the suite has no dark scheme.
 export const cssVariablesResolver: CSSVariablesResolver = ({ other: { accent } }) => ({
   variables: {

@@ -1,0 +1,5 @@
+/* Inter for text, Inter Tight for headings and the word mark. Latin covers German too. */
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter-tight/latin-900.css";
+@import "@fontsource/inter-tight/latin-900-italic.css";

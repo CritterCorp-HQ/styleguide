@@ -7,17 +7,17 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "brand": "pnpm --filter @crittercorp/brand build",
+    "dev": "pnpm brand && astro dev",
+    "build": "pnpm brand && astro build",
     "preview": "astro preview",
-    "typecheck": "astro check",
+    "typecheck": "pnpm brand && astro check",
     "check": "biome check .",
     "fix": "biome check --write ."
   },
   "dependencies": {
     "@astrojs/react": "7.1.10",
-    "@fontsource/inter": "5.3.2",
-    "@fontsource/inter-tight": "5.3.1",
+    "@crittercorp/brand": "workspace:*",
     "@mantine/core": "9.8.1",
     "@mantine/hooks": "9.8.1",
     "@tabler/icons-react": "3.52.0",
