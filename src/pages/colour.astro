@@ -4,8 +4,55 @@ import { cast, contrast, palette, rgb, roles } from "../tokens";
 
 const { ink, paper } = palette;
 ---
-<Guide id="colour" lead="Start with paper and ink. Give one app a large, flat field per page. Reserve orange for Management.">
-<div class="grid">{[{name:"Paper",animal:"Background",accent:paper},{name:"Ink",animal:"Text and rules",accent:ink},...cast].map(c=><div class="box" style={{background:c.accent,color:c.accent===ink?paper:ink}}><h3>{c.name}</h3>{c.animal}<p>{c.accent} · RGB {rgb(c.accent).join(", ")}</p></div>)}</div>
-<section><h2>Contrast</h2><p>Use ink on accents. Never use accent text on paper. Normal text needs at least 4.5:1 for AA. Paper on ink measures {contrast(paper,ink)}:1.</p>
-<table><thead><tr><th>Field</th><th>Ink on field</th><th>Field on paper</th><th>UI role</th></tr></thead><tbody>{cast.map(c=><tr><th>{c.name}</th><td>{contrast(ink,c.accent)}:1</td><td>{contrast(c.accent,paper)}:1</td><td>{Object.entries(roles).find(([,v])=>v===c.accent)?.[0]??"—"}</td></tr>)}</tbody></table>
-<p>Keep status colours local to feedback. Pair each with a written status and an ink icon so colour alone never carries meaning.</p></section></Guide>
+
+<Guide
+  id="colour"
+  lead="Start with paper and ink. Give one app a large, flat field per page. Reserve orange for Management."
+>
+  <div class="grid">
+    {[
+      { name: "Paper", animal: "Background", accent: paper },
+      { name: "Ink", animal: "Text and rules", accent: ink },
+      ...cast,
+    ].map((c) => (
+      <div class="box" style={{ background: c.accent, color: c.accent === ink ? paper : ink }}>
+        <h3>{c.name}</h3>
+        {c.animal}
+        <p>
+          {c.accent} · RGB {rgb(c.accent).join(", ")}
+        </p>
+      </div>
+    ))}
+  </div>
+  <section>
+    <h2>Contrast</h2>
+    <p>
+      Use ink on accents. Never use accent text on paper. Normal text needs at least 4.5:1 for AA.
+      Paper on ink measures {contrast(paper, ink)}:1.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Ink on field</th>
+          <th>Field on paper</th>
+          <th>UI role</th>
+        </tr>
+      </thead>
+      <tbody>
+        {cast.map((c) => (
+          <tr>
+            <th>{c.name}</th>
+            <td>{contrast(ink, c.accent)}:1</td>
+            <td>{contrast(c.accent, paper)}:1</td>
+            <td>{Object.entries(roles).find(([, v]) => v === c.accent)?.[0] ?? "—"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      Keep status colours local to feedback. Pair each with a written status and an ink icon so
+      colour alone never carries meaning.
+    </p>
+  </section>
+</Guide>

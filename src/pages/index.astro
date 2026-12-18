@@ -3,11 +3,33 @@ import { Image } from "astro:assets";
 import kitchen from "../assets/examples/home-kitchen.png";
 import Guide from "../Guide.astro";
 ---
+
 <Guide id="">
-<div class="split"><div><h1>Serious software. Questionable management.</h1>
-<p>CritterCorp is a family of five self-hosted Open Source apps. Each handles one everyday job and has an animal colleague to match.</p></div>
-<Image src={kitchen} loading="eager" alt="Management lectures the five colleagues in the office kitchen. Nobody looks up."/></div>
-<section><h2>House rules</h2><div class="grid">
-{["Let the picture tell the joke. Describe the product literally.","Give the page one flat app colour. Keep the character’s own colours.","Build the layout in HTML and CSS. Take the picture away and the page still works.","Write German first. Give English its own rhythm on the second pass."].map(t=><div class="box">{t}</div>)}
-</div></section>
+  <div class="split">
+    <div>
+      <h1>Serious software. Questionable management.</h1>
+      <p>
+        CritterCorp is a family of five self-hosted Open Source apps. Each handles one everyday job
+        and has an animal colleague to match.
+      </p>
+    </div>
+    <Image
+      src={kitchen}
+      loading="eager"
+      alt="Management lectures the five colleagues in the office kitchen. Nobody looks up."
+    />
+  </div>
+  <section>
+    <h2>House rules</h2>
+    <div class="grid">
+      {[
+        "Let the picture tell the joke. Describe the product literally.",
+        "Give the page one flat app colour. Keep the character’s own colours.",
+        "Build the layout in HTML and CSS. Take the picture away and the page still works.",
+        "Write German first. Give English its own rhythm on the second pass.",
+      ].map((t) => (
+        <div class="box">{t}</div>
+      ))}
+    </div>
+  </section>
 </Guide>
