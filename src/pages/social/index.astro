@@ -1,0 +1,45 @@
+---
+import Guide from "../../Guide.astro";
+import { covers, profiles, variants } from "../../social";
+
+const url = (file: string) => `${import.meta.env.BASE_URL}social/${file}.png`;
+---
+<Guide id="social" lead="Use Management for the GitHub organization or put the whole team on your community profile. Download the square PNG for either crop.">
+  <div class="grid">
+    {profiles.map(({id,title}) => (
+      <article class="box">
+        <h3>{title}</h3>
+        <div class="samples">
+          <img src={url(id)} width="1024" height="1024" alt={id === "github" ? "The squirrel looks up above the CritterCorp wordmark." : "The kitchen crew above the CritterCorp wordmark."} />
+          <img class="round" src={url(id)} width="160" height="160" alt="Circular crop preview" />
+        </div>
+        <a href={url(id)} download={`crittercorp-${id}.png`}>Download PNG · 1024 × 1024 ↓</a>
+      </article>
+    ))}
+  </div>
+  <section>
+    <h2>Headers and artwork</h2>
+    <p>Choose the wordmark when the image travels on its own. Use the artwork alone where the platform already displays the account name.</p>
+    {covers.map(({id,title,width,height}) => (
+      <article>
+        <h3>{title} · {width} × {height}</h3>
+        <div class="grid">
+          {variants.map(variant => {
+            const file = id + "-" + variant;
+            return <a href={url(file)} download={`crittercorp-${file}.png`}>
+              <img src={url(file)} width={width} height={height} loading="lazy" alt="The team on a kitchen break" />
+              {variant === "named" ? "With wordmark" : "Artwork only"} · PNG ↓
+            </a>
+          })}
+        </div>
+      </article>
+    ))}
+  </section>
+</Guide>
+<style>
+  .samples {display:grid;grid-template-columns: 2fr 1fr;align-items:center;gap:6%}
+  img {display:block;border:var(--cc-rule);margin-bottom:1rem}
+  .round {border-radius:50%}
+  article + article:not(.box) {margin-top:3rem}
+  article a img {max-height:32rem;width:auto;max-width:100%;margin-inline:auto}
+</style>
